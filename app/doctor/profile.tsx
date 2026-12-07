@@ -27,8 +27,19 @@ function saveErrorMessage(error: unknown): string {
   return `${reason}${code ? ` (Código: ${code})` : ''} Suas alterações foram mantidas nesta tela.`;
 }
 
-function Field({ label, ...props }: TextInputProps & { label: string }) {
-  return <View className="mb-4"><Text className="text-sm font-semibold text-gray-700 mb-2">{label}</Text><TextInput accessibilityLabel={label} className="bg-white border border-gray-200 rounded-xl px-4 py-3 text-base text-gray-900" placeholderTextColor="#9ca3af" {...props} /></View>;
+function Field({ label, style, ...props }: TextInputProps & { label: string }) {
+  return (
+    <View className="mb-4">
+      <Text className="text-sm font-semibold text-gray-700 mb-2">{label}</Text>
+      <TextInput
+        accessibilityLabel={label}
+        className="bg-white border border-gray-200 rounded-xl px-4 text-gray-900"
+        style={[{ fontSize: 16, height: 48, textAlignVertical: 'center' }, style]}
+        placeholderTextColor="#9ca3af"
+        {...props}
+      />
+    </View>
+  );
 }
 
 export default function DoctorProfile() {

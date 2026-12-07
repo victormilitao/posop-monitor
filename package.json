@@ -1,7 +1,7 @@
 {
   "name": "posop-monitor",
   "main": "expo-router/entry",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "scripts": {
     "generate:icon": "node scripts/generate-app-icon.cjs",
     "start": "expo start",
