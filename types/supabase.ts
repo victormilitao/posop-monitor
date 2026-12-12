@@ -540,6 +540,8 @@ export type Database = {
           id: string
           surgery_id: string
           doctor_id: string
+          report_id?: string | null
+          severity?: "critical" | "warning" | null
           content: string
           created_at: string
           updated_at: string | null
@@ -548,6 +550,8 @@ export type Database = {
           id?: string
           surgery_id: string
           doctor_id: string
+          report_id?: string | null
+          severity?: "critical" | "warning" | null
           content: string
           created_at?: string
           updated_at?: string | null
@@ -556,6 +560,8 @@ export type Database = {
           id?: string
           surgery_id?: string
           doctor_id?: string
+          report_id?: string | null
+          severity?: "critical" | "warning" | null
           content?: string
           created_at?: string
           updated_at?: string | null

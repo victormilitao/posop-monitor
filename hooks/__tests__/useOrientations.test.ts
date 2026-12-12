@@ -92,7 +92,7 @@ describe('useOrientations hooks', () => {
         content: 'Nova orientação',
       });
 
-      expect(orientationService.addOrientation).toHaveBeenCalledWith('s1', 'd1', 'Nova orientação');
+      expect(orientationService.addOrientation).toHaveBeenCalledWith('s1', 'd1', 'Nova orientação', undefined);
     });
   });
 

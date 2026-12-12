@@ -126,6 +126,14 @@ describe('SupabaseOrientationService', () => {
     });
   });
 
+  it('preserva o relatório e a classificação no envio', async () => {
+    const context = { report_id: 'r1', severity: 'warning' as const };
+    const chain = createChainMock({ id: 'o1', ...context });
+    mockFrom.mockReturnValue(chain);
+    await service.addOrientation('s1', 'd1', 'Mensagem', context);
+    expect(chain.insert).toHaveBeenCalledWith({ surgery_id: 's1', doctor_id: 'd1', content: 'Mensagem', ...context });
+  });
+
   describe('updateOrientation', () => {
     it('deve atualizar orientação e retornar resultado', async () => {
       const mockResult = {

@@ -219,7 +219,14 @@ export interface IPhotoService {
     getPhotosCountByDate(patientId: string, date: string): Promise<number>;
 }
 
+export interface OrientationReportContext {
+    report_id: string;
+    severity: 'critical' | 'warning';
+}
+
 export interface DoctorOrientation {
+    report_id?: string | null;
+    severity?: 'critical' | 'warning' | null;
     id: string;
     surgery_id: string;
     doctor_id: string;
@@ -230,7 +237,7 @@ export interface DoctorOrientation {
 
 export interface IOrientationService {
     getOrientationsBySurgeryId(surgeryId: string): Promise<DoctorOrientation[]>;
-    addOrientation(surgeryId: string, doctorId: string, content: string): Promise<DoctorOrientation>;
+    addOrientation(surgeryId: string, doctorId: string, content: string, reportContext?: OrientationReportContext): Promise<DoctorOrientation>;
     updateOrientation(orientationId: string, content: string): Promise<DoctorOrientation>;
     deleteOrientation(orientationId: string): Promise<void>;
 }

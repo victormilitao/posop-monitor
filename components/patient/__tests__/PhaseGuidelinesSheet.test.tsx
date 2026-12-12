@@ -177,6 +177,16 @@ describe('PhaseGuidelinesSheet', () => {
     expect(screen.getByText('Dias 8 a 14 – Consolidação')).toBeTruthy();
   });
 
+  it.each([['critical', '#fef2f2', 'Crítico'], ['warning', '#fefce8', 'Alerta']])('mostra a cor e a classificação %s sem estado vazio incorreto', (severity, backgroundColor, label) => {
+    usePhaseGuidelines.mockReturnValue({ data: [], isLoading: false });
+    useOrientationsBySurgery.mockReturnValue({ data: [{ ...mockOrientations[0], severity }], isLoading: false });
+    render(React.createElement(PhaseGuidelinesSheet, defaultProps));
+    act(() => { jest.runAllTimers(); });
+    expect(screen.getByTestId('patient-orientation-o1').props.style).toEqual(expect.objectContaining({ backgroundColor }));
+    expect(screen.getByText(label)).toBeTruthy();
+    expect(screen.queryByText('Nenhuma orientação disponível.')).toBeNull();
+  });
+
   // Doctor orientations tests
   it('deve renderizar orientações do médico quando existem', () => {
     useOrientationsBySurgery.mockReturnValue({ data: mockOrientations, isLoading: false });

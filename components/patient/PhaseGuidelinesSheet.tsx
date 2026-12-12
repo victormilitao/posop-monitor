@@ -169,9 +169,11 @@ export function PhaseGuidelinesSheet({ visible, onClose, currentDay, surgeryType
                 <Text className="text-gray-500 mt-4">Carregando orientações...</Text>
               </View>
             ) : !activePhase ? (
-              <View className="py-12 items-center">
-                <Text className="text-gray-500">Nenhuma orientação disponível.</Text>
-              </View>
+              orientations.length === 0 ? (
+                <View className="py-12 items-center">
+                  <Text className="text-gray-500">Nenhuma orientação disponível.</Text>
+                </View>
+              ) : null
             ) : (
               <View style={{ backgroundColor: 'white', borderWidth: 1, borderColor: '#f3f4f6', borderRadius: 24, padding: 24, overflow: 'hidden' }}>
                 {/* Left Accent Border */}
@@ -216,9 +218,9 @@ export function PhaseGuidelinesSheet({ visible, onClose, currentDay, surgeryType
                     testID={`patient-orientation-${orientation.id}`}
                     className="flex-row items-start p-4 rounded-xl mb-3"
                     style={{
-                      backgroundColor: AppColors.info.light,
+                      backgroundColor: orientation.severity === 'critical' ? '#fef2f2' : orientation.severity === 'warning' ? '#fefce8' : AppColors.info.light,
                       borderWidth: 1,
-                      borderColor: '#dbeafe',
+                      borderColor: orientation.severity === 'critical' ? '#fecaca' : orientation.severity === 'warning' ? '#fef08a' : '#dbeafe',
                     }}
                   >
                     <View
@@ -233,6 +235,14 @@ export function PhaseGuidelinesSheet({ visible, onClose, currentDay, surgeryType
                         style={{ color: AppColors.primary[700] }}
                       >
                         Orientação do seu médico
+                      </Text>
+                      {orientation.severity && (
+                        <Text className="text-xs font-semibold mb-1" style={{ color: orientation.severity === 'critical' ? '#991b1b' : '#854d0e' }}>
+                          {orientation.severity === 'critical' ? 'Crítico' : 'Alerta'}
+                        </Text>
+                      )}
+                      <Text className="text-xs text-gray-500 mb-2">
+                        {new Date(orientation.created_at).toLocaleString('pt-BR')}
                       </Text>
                       <Text
                         className="text-sm leading-relaxed"

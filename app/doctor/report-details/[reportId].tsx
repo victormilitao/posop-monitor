@@ -4,11 +4,12 @@ import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { AlertCircle, AlertTriangle, ArrowLeft, CheckCircle, ChevronDown, ChevronUp, ClipboardList } from 'lucide-react-native';
 import React, { useEffect, useState } from 'react';
-import { ActivityIndicator, ScrollView, Text, TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, KeyboardAvoidingView, Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useAuth } from '../../../context/AuthContext';
 import { useToast } from '../../../context/ToastContext';
 import { questionService, reportService, surgeryService } from '../../../services';
+import { ReportOrientationComposer } from '../../../components/doctor/ReportOrientationComposer';
 import { DailyReport, QuestionWithDetails } from '../../../services/types';
 
 /**
@@ -168,7 +169,8 @@ export default function DoctorReportDetailsScreen() {
         </View>
       </View>
 
-      <ScrollView className="flex-1 p-4" showsVerticalScrollIndicator={false}>
+      <KeyboardAvoidingView className="flex-1" behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+      <ScrollView className="flex-1 p-4" keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
         {/* Status Card — Always Visible */}
         <View
           className={`mb-4 p-4 rounded-xl border ${hasCriticalAlert
@@ -229,6 +231,16 @@ export default function DoctorReportDetailsScreen() {
           </View>
         </View>
 
+        {isDoctor && session?.user.id && report.surgery_id && (hasCriticalAlert || hasWarningAlert) && (
+          <ReportOrientationComposer
+            key={report.id}
+            surgeryId={report.surgery_id}
+            doctorId={session.user.id}
+            reportId={report.id}
+            severity={hasCriticalAlert ? 'critical' : 'warning'}
+          />
+        )}
+
         {/* Toggle Answers Button */}
         <TouchableOpacity
           className="flex-row items-center justify-center bg-white border border-gray-200 rounded-xl py-3 px-4 mb-4"
@@ -285,6 +297,7 @@ export default function DoctorReportDetailsScreen() {
 
         <View className="h-10" />
       </ScrollView>
+      </KeyboardAvoidingView>
     </View>
   );
 }
