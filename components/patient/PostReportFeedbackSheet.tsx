@@ -292,6 +292,11 @@ export function PostReportFeedbackSheet({ visible, onClose, surgeryTypeId, resul
                   ? 'Alguns sinais merecem sua atenção.'
                   : 'Suas respostas indicam recuperação dentro do esperado.'}
             </Text>
+            {resultStatus === 'critical' && (
+              <Text className="text-base text-gray-500">
+                Mantenha-se tranquilo(a) seu médico será contatado. Na persistência dos sintomas busque atendimento médico.
+              </Text>
+            )}
           </View>
           <Pressable
             onPress={onClose}
