@@ -1,6 +1,6 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { Redirect, Stack, useRouter } from 'expo-router';
-import { FileText, LogOut, Plus, Search, Users } from 'lucide-react-native';
+import { FileText, LogOut, Pencil, Plus, Search, Users } from 'lucide-react-native';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, FlatList, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -172,8 +172,14 @@ export default function DoctorDashboard() {
         style={{ paddingTop: insets.top + 12 }}
       >
         <View className="flex-row justify-between items-center">
-          <TouchableOpacity accessibilityRole="button" accessibilityLabel="Editar meu perfil" onPress={() => router.push('/doctor/profile')} className="flex-1 mr-3 py-2">
-            <Text className="text-2xl font-bold text-white">{profile?.display_name?.trim() || profile?.full_name || ''}</Text>
+          <TouchableOpacity
+            accessibilityRole="button"
+            accessibilityLabel="Editar meu perfil"
+            onPress={() => router.push('/doctor/profile')}
+            className="flex-1 flex-row items-center gap-2 mr-3 py-2"
+          >
+            <Text className="shrink text-2xl font-bold text-white">{profile?.display_name?.trim() || profile?.full_name || ''}</Text>
+            <Pencil size={18} color={AppColors.white} />
           </TouchableOpacity>
           <Button
             title="Sair"
