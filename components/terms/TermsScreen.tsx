@@ -5,6 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Asset } from 'expo-asset';
 import { WebView } from 'react-native-webview';
 import { Button } from '../ui/Button';
+import { PrivacyMenuItem } from '../privacy/PrivacyMenuItem';
 import { AppColors } from '../../constants/colors';
 
 export interface TermsScreenProps {
@@ -114,7 +115,8 @@ export function TermsScreen({ role, onAccept }: TermsScreenProps) {
             </View>
 
             {/* Bottom Bar */}
-            <View className="px-6 pb-6 pt-3 bg-white" style={{
+            <View className="px-6 bg-white" style={{
+                paddingBottom: Math.max(insets.bottom, 16),
                 shadowColor: AppColors.black,
                 shadowOffset: { width: 0, height: -4 },
                 shadowOpacity: 0.05,
@@ -123,6 +125,7 @@ export function TermsScreen({ role, onAccept }: TermsScreenProps) {
                 borderTopWidth: 1,
                 borderTopColor: AppColors.gray[100],
             }}>
+                <PrivacyMenuItem compact disabled={isSubmitting} />
                 <TouchableOpacity
                     testID="terms-checkbox"
                     className="flex-row items-center mb-4"

@@ -20,6 +20,7 @@ export default function RootLayout() {
         <ToastProvider>
           <Stack>
             <Stack.Screen name="index" options={{ headerShown: false }} />
+            <Stack.Screen name="privacy" options={{ headerShown: false, presentation: 'modal' }} />
             <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
             <Stack.Screen name="modal" options={{ presentation: 'modal' }} />
             <Stack.Screen name="doctor/profile" options={{ headerShown: false, presentation: 'transparentModal', animation: 'none', gestureEnabled: false }} />

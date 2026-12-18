@@ -283,3 +283,8 @@ export interface ITermsService {
     hasAcceptedTerms(userId: string): Promise<boolean>;
     acceptTerms(userId: string): Promise<void>;
 }
+
+export interface IAccountDeletionService {
+    getRequestedAt(userId: string): Promise<string | null>;
+    requestDeletion(userId: string): Promise<string>;
+}

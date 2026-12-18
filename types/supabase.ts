@@ -9,6 +9,12 @@ export type Json =
 export type Database = {
   public: {
     Tables: {
+      account_deletion_requests: {
+        Row: { user_id: string; requested_at: string }
+        Insert: { user_id: string; requested_at?: string }
+        Update: { user_id?: string; requested_at?: string }
+        Relationships: []
+      }
       alerts: {
         Row: {
           created_at: string

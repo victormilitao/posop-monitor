@@ -12,3 +12,4 @@ export { orientationService } from './supabase/orientationService';
 export { notificationService } from './supabase/notificationService';
 export { deviceTokenService } from './supabase/deviceTokenService';
 export { termsService } from './supabase/termsService';
+export { accountDeletionService } from './supabase/accountDeletionService';

@@ -11,6 +11,7 @@ interface ActionMenuItemProps {
     iconBgColor?: string;
     actionLabel?: string;
     badge?: number;
+    disabled?: boolean;
 }
 
 export function ActionMenuItem({
@@ -22,9 +23,12 @@ export function ActionMenuItem({
     iconBgColor = "bg-blue-100",
     actionLabel,
     badge,
+    disabled,
 }: ActionMenuItemProps) {
     return (
         <TouchableOpacity
+            accessibilityRole="button"
+            disabled={disabled}
             onPress={onPress}
             className="flex-row items-center bg-white p-4 rounded-xl border border-gray-100 mb-3 active:bg-gray-50"
         >

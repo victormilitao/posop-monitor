@@ -1,4 +1,5 @@
 import { CrmFields, isValidCrm } from '../../components/ui/CrmFields';
+import { PrivacyMenuItem } from '../../components/privacy/PrivacyMenuItem';
 import { Redirect, useRouter } from 'expo-router';
 import { X } from 'lucide-react-native';
 import { useEffect, useRef, useState } from 'react';
@@ -190,6 +191,7 @@ export default function DoctorProfile() {
         {field('phone_personal', 'Telefone pessoal', { keyboardType: 'phone-pad', maxLength: 15, onChangeText: value => update('phone_personal', formatPhone(value)) })}
         {field('email', 'E-mail *', { keyboardType: 'email-address', autoCapitalize: 'none', autoCorrect: false })}
         {field('password', 'Nova senha', { secureTextEntry: true, autoCapitalize: 'none', autoCorrect: false, placeholder: 'Deixe vazio para manter a senha' })}
+        <PrivacyMenuItem disabled={saving || !!closing} />
       </ScrollView>
       <View className="px-6 pt-3 bg-white" style={{ paddingBottom: Math.max(insets.bottom, 16) }}>{feedback && (
         <View accessibilityRole="alert" accessibilityLiveRegion="polite" className="mb-3">

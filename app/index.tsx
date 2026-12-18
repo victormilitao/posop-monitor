@@ -1,4 +1,5 @@
 import { CrmFields, isValidCrm } from '../components/ui/CrmFields';
+import { PrivacyPolicyLink } from '../components/privacy/PrivacyPolicyLink';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Href, Stack, useRouter } from 'expo-router';
 import { FileText, Lock, Stethoscope, User } from 'lucide-react-native';
@@ -219,6 +220,7 @@ export default function LoginScreen() {
             onPress={() => setRole('doctor')}
             variant="light"
           />
+          <PrivacyPolicyLink />
         </View>
       </View>
     </LinearGradient>

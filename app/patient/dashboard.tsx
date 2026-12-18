@@ -4,6 +4,7 @@ import React, { useCallback, useState } from 'react';
 import { ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ActionMenuItem } from '../../components/patient/ActionMenuItem';
+import { PrivacyMenuItem } from '../../components/privacy/PrivacyMenuItem';
 
 import { PhaseGuidelinesSheet } from '../../components/patient/PhaseGuidelinesSheet';
 import { ProgressBar } from '../../components/patient/ProgressBar';
@@ -204,6 +205,7 @@ export default function PatientDashboard() {
                         iconBgColor="bg-primary-100"
                         onPress={() => router.push('/patient/doctor-contact')}
                     />
+                    <PrivacyMenuItem />
                 </View>
             </ScrollView>
 

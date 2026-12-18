@@ -3,12 +3,13 @@ import { fireEvent, render, waitFor } from '@testing-library/react-native';
 import DoctorProfile from '../profile';
 
 const mockBack = jest.fn();
+const mockPush = jest.fn();
 const mockToast = jest.fn();
 const mockRefresh = jest.fn();
 const mockUpdate = jest.fn();
 const mockSingle = jest.fn();
 const mockAuthUpdate = jest.fn();
-jest.mock('expo-router', () => ({ useRouter: () => ({ back: mockBack }), Redirect: () => null }));
+jest.mock('expo-router', () => ({ useRouter: () => ({ back: mockBack, push: mockPush }), Redirect: () => null }));
 jest.mock('@react-navigation/native', () => ({ useNavigation: () => ({ dispatch: jest.fn() }), usePreventRemove: jest.fn() }));
 jest.mock('../../../context/AuthContext', () => ({ useAuth: () => ({
   user: { id: 'doctor-1', email: 'doctor@example.com' }, isDoctor: true, isLoading: false,
@@ -29,6 +30,16 @@ beforeEach(() => {
   mockUpdate.mockReturnValue({ eq: () => ({ select: () => ({ single: mockSingle }) }) });
   mockSingle.mockResolvedValue({ error: null });
   mockAuthUpdate.mockResolvedValue({ error: null });
+});
+
+it('abre conta e suporte sem salvar nem descartar as alterações do médico', () => {
+  const screen = render(<DoctorProfile />);
+  fireEvent.changeText(screen.getByLabelText('Nome de apresentação'), 'Dr. Teste');
+  expect(screen.queryByText(/Política de privacidade/i)).toBeNull();
+  fireEvent.press(screen.getByText('Conta e suporte'));
+  expect(mockPush).toHaveBeenCalledWith('/privacy');
+  expect(mockUpdate).not.toHaveBeenCalled();
+  expect(mockBack).not.toHaveBeenCalled();
 });
 
 it('salva apresentação e RQE somente com números e atualiza o perfil compartilhado', async () => {
